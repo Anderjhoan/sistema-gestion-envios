@@ -1,0 +1,280 @@
+/* Comprobantes imprimibles: guía/etiqueta, factura A4 y ticket 80 mm.
+   Se importa DESPUÉS de index.css. No modifica su bloque @page/@media print;
+   solo añade los estilos de pantalla y reglas de impresión adicionales. */
+
+.impresion-overlay {
+  z-index: 1001;
+}
+
+.impresion-doc {
+  background: #fff;
+  color: #111;
+  width: 100%;
+  max-width: 760px;
+  max-height: 85vh;
+  overflow: auto;
+  margin: 0 auto;
+  padding: 1.5rem;
+  box-shadow: var(--sombra-3, 0 12px 28px rgba(0, 0, 0, 0.18));
+  border-radius: var(--radio-md, 8px);
+}
+
+/* --- Etiqueta --- */
+.etiqueta-paquete {
+  max-width: 420px;
+  font-size: 0.9rem;
+}
+
+.etiqueta-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #111;
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.8rem;
+}
+
+.etiqueta-codigo svg {
+  display: block;
+  margin: 0.5rem auto 0.2rem;
+}
+
+.etiqueta-codigo > strong {
+  display: block;
+  text-align: center;
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+}
+
+.etiqueta-despacho {
+  text-align: center;
+  margin: 0.4rem 0;
+  font-size: 0.85rem;
+}
+
+.etiqueta-datos > div {
+  margin: 0.5rem 0;
+}
+
+.etiqueta-datos strong {
+  display: block;
+  word-break: break-word;
+}
+
+.etiqueta-fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  border-top: 1px dashed #888;
+  padding-top: 0.5rem;
+}
+
+.etiqueta-pie {
+  margin-top: 1rem;
+  border-top: 1px solid #111;
+  padding-top: 0.4rem;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* --- Guía de despacho --- */
+.guia-despacho {
+  max-width: 900px;
+}
+
+.guia-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid #111;
+  padding-bottom: 0.6rem;
+}
+
+.guia-cabecera h1 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.guia-codigo {
+  display: block;
+  font-size: 1.25rem;
+}
+
+.guia-resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0.8rem 0;
+}
+
+.guia-firmas {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3rem;
+  border-top: 1px solid #999;
+  padding-top: 1.5rem;
+}
+
+/* --- Barra de acciones (pantalla; se oculta al imprimir) --- */
+.factura-overlay .factura-barra {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: -0.85rem -1rem 0.7rem;
+  padding: 0.6rem 1rem;
+  background: var(--superficie-suave, #f5f7fa);
+  border-bottom: 1px solid var(--borde, #dfe3e8);
+  border-radius: var(--radio-md, 8px) var(--radio-md, 8px) 0 0;
+}
+
+.factura-barra-espaciador {
+  flex: 1 1 auto;
+}
+
+/* --- Ticket --- */
+.factura-preview.factura-ticket {
+  max-width: 80mm;
+  padding: 2mm;
+  font-size: 0.78rem;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.factura-ticket .factura-barra {
+  margin: -2mm -2mm 0.5rem;
+  padding: 0.4rem 2mm;
+  border-radius: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.factura-ticket .factura-barra button {
+  font-size: 0.72rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.factura-ticket .factura-cabecera,
+.factura-ticket .factura-datos,
+.factura-ticket .factura-resumen-montos {
+  display: block;
+}
+
+.factura-ticket .factura-emisor h1 {
+  font-size: 1rem;
+}
+
+/* Columnas fijas para que Descripción, Peso, Tipo y Monto no se apilen ni
+   queden apretadas en 80 mm. La descripción se parte en varias líneas. */
+.factura-ticket .factura-tabla {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.factura-ticket .factura-tabla col.factura-col-descripcion { width: 50%; }
+.factura-ticket .factura-tabla col.factura-col-peso { width: 16%; }
+.factura-ticket .factura-tabla col.factura-col-tipo { width: 15%; }
+.factura-ticket .factura-tabla col.factura-col-monto { width: 19%; }
+
+.factura-ticket .factura-tabla th,
+.factura-ticket .factura-tabla td {
+  padding: 2px 1px;
+  font-size: 0.7rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  vertical-align: top;
+  line-height: 1.25;
+}
+
+.factura-ticket .factura-tabla td:nth-child(2),
+.factura-ticket .factura-tabla td:nth-child(3),
+.factura-ticket .factura-tabla td:nth-child(4) {
+  white-space: normal;
+}
+
+.factura-ticket .factura-tabla td:nth-child(2),
+.factura-ticket .factura-tabla td:nth-child(3) {
+  text-align: left;
+}
+
+.factura-ticket .factura-tabla th:nth-child(4),
+.factura-ticket .factura-tabla td:nth-child(4) {
+  text-align: right;
+}
+
+.factura-ticket .factura-datos > div {
+  margin: 3px 0;
+}
+
+/* Evita que el prefijo "Bs." se separe del número en el ticket. */
+.factura-ticket .factura-tasa-valor {
+  white-space: nowrap;
+}
+
+.factura-ticket .factura-bimoneda {
+  gap: 0.4rem;
+  font-size: 0.82rem;
+}
+
+.factura-ticket .factura-bimoneda > span:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* --- Impresión --- */
+@page ticket {
+  size: 80mm auto;
+  margin: 3mm;
+}
+
+@page etiqueta {
+  size: 100mm 150mm;
+  margin: 4mm;
+}
+
+@media print {
+  /* La barra de acciones es solo de pantalla (refuerza .no-print de index.css). */
+  .factura-barra {
+    display: none !important;
+  }
+
+  .impresion-overlay {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    background: none;
+    overflow: visible;
+  }
+
+  .impresion-doc {
+    width: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    color: #000;
+  }
+
+  .factura-ticket {
+    page: ticket;
+  }
+
+  .etiqueta-paquete {
+    page: etiqueta;
+  }
+
+  .guia-despacho,
+  .factura-preview:not(.factura-ticket) {
+    page: auto;
+  }
+}

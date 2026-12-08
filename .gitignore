@@ -1,0 +1,46 @@
+# Python / backend
+backend/.env
+backend/libs/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.vite/
+
+# Configuración local (contiene credenciales de MySQL/MCP)
+opencode.json
+!opencode.json.example
+
+# Entorno y secretos (cualquier nivel)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Volcados y respaldos de BD (backend/sql/*.sql SÍ se versionan)
+*.dump
+*.sql.gz
+*.bak
+/backups/
+
+# Generales
+.DS_Store
+*.log
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
